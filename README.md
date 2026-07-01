@@ -1,4 +1,4 @@
-# Прогнозирование стоимости недвижимости (USA Housing)
+# Прогнозирование стоимости недвижимости 
 
 **Пример проекта для практики "Архитектор ИИ"**
 
@@ -6,15 +6,13 @@
 
 ## Датасет
 
-**King County House Sales** (Kaggle) — 21 613 записей о продажах недвижимости в округе Кинг, штат Вашингтон (США).
-
-- Источник: [harlfoxem/housesalesprediction](https://www.kaggle.com/datasets/harlfoxem/housesalesprediction)
+- Источник: [data/table-data/buildings_prices.csv](data/table-data/buildings_prices.csv)
 - Целевая переменная: `price` — стоимость объекта (USD)
 - Признаки (18): bedrooms, bathrooms, sqft_living, sqft_lot, floors, waterfront, view, condition, grade, sqft_above, sqft_basement, yr_built, yr_renovated, zipcode, lat, long, sqft_living15, sqft_lot15
 
 ## Структура репозитория
 
-```
+```text
 ├── README.md                 # Описание проекта
 ├── requirements.txt          # Зависимости Python
 ├── Dockerfile                # Docker-образ для API
@@ -29,10 +27,11 @@
 │   └── utils.py              # Вспомогательные функции
 │
 ├── notebooks/                # Jupyter ноутбуки
-│   └── exploratory_analysis.ipynb  # EDA и baseline
+│   └── Project_LastName.ipynb  # EDA и пайплайн обучения и оценки модели
 │
 ├── models/                   # Сериализованные модели
-│   └── .gitkeep
+│   └── model.pkl             # Веса модели
+│   └── features.pkl          # Признаки
 │
 ├── tests/                    # Тесты
 │   ├── __init__.py
@@ -82,11 +81,11 @@ bash scripts/test_request.sh
 
 ## Эндпоинты API
 
-| Метод | Путь              | Описание                          |
-|-------|-------------------|-----------------------------------|
-| GET   | /health           | Проверка состояния сервиса        |
-| POST  | /predict          | Предсказание для одного объекта   |
-| POST  | /predict/batch    | Пакетное предсказание (до 1000)   |
+| Метод | Путь       | Описание                                            |
+| ---------- | -------------- | ----------------------------------------------------------- |
+| GET        | /health        | Проверка состояния сервиса          |
+| POST       | /predict       | Предсказание для одного объекта |
+| POST       | /predict/batch | Пакетное предсказание (до 1000)       |
 
 Документация Swagger: http://localhost:8000/docs
 
