@@ -67,7 +67,7 @@ workflows:
           - name: evaluate
             image: python:3.10
             script:
-              - python scripts/evaluate.py
+              - python tests/evaluate.py
 
 
 
