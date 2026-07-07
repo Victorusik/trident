@@ -45,7 +45,7 @@ workflows:
 
               - if grep -R "torch" src tests notebooks; then exit 1; fi
               - if grep -R "tensorflow" src tests notebooks; then exit 1; fi
-              - if grep -R "keras" src tests notebooks; then exit 1; 
+              - if grep -R "keras" src tests notebooks; then exit 1; fi
 
         # 3. Запуск тестов
       - name: unit-tests
