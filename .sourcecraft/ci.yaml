@@ -62,11 +62,13 @@ workflows:
           - name: train
             image: python:3.10
             script:
+              - pip install -r requirements.txt
               - python src/train.py
 
           - name: evaluate
             image: python:3.10
             script:
+              - pip install -r requirements.txt
               - python tests/evaluate.py
 
 
