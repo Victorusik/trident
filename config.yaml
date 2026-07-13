@@ -1,6 +1,6 @@
 # Обозначение задачи
 data_task_name:
-  name: "images" # УКАЗАТЬ ТИП РЕШАЕМОЙ ЗАДАЧИ
+  name: "texts" # УКАЗАТЬ ТИП РЕШАЕМОЙ ЗАДАЧИ
   # возможные значения name: "images", "table-data", "texts"
 
 
@@ -15,16 +15,16 @@ data:
 
 model:
   # Тип модели
-  type: linear_regression
-  # Параметры LinearRegression (scikit-learn)
+  type: logistic_regression
+  # Параметры LogisticRegression (scikit-learn)
   params:
-    fit_intercept: true
-    copy_X: true
-    n_jobs: null
+    max_iter: 1000
+    solver: liblinear
+    random_state: 42
 
 paths:
   # Пути к файлам (относительно корня проекта)
-  model: models/baseline_model.pkl
+  model: models/model.pkl
   features: models/model_features.pkl
   scaler: models/scaler.pkl
 
